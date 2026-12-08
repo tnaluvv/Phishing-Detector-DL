@@ -1,10 +1,12 @@
-# Evaluation Protocol
+# Evaluation protocol
+
+[Repository overview](../README.md) · [Course roadmap](course-roadmap.md)
 
 ## Research question
 
 Does a character-level CNN detect more phishing URLs on unseen registered domains than a lexical Random Forest at a comparable false-positive rate?
 
-The course track is phishing URL detection. The dataset and research hypothesis are provisional until approved by the instructor. The thesis detector supplies a reference method. If any code, model or dataset is reused, record its source and revision before the experiment.
+The course track is phishing URL detection. The dataset and research hypothesis are provisional until approved by the instructor. The [thesis detector](../baseline/README.md) supplies a reference method. Its prior results are documented in the [thesis results chapter](../baseline/docs/results-and-discussion.md). The measurements specified below are for the course experiment. If any code, model or dataset is reused, record its source and revision before the experiment.
 
 ## Data and evaluation splits
 

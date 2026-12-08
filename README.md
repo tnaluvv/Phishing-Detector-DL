@@ -1,51 +1,45 @@
 # Deep Learning in Cybersecurity
 
-**Astana IT University · Coursework and research project · 2026–2027**
+**Phishing URL Detection** · Astana IT University · 2026–2027
 
-## Phishing URL Detection
+This course project tests whether a character-level 1D CNN detects more phishing URLs on unseen domains than a lexical Random Forest at a comparable false-positive rate. Both models analyse the submitted URL as text without opening the website.
 
-This course project will test whether a character-level CNN detects more phishing links on unseen domains than a lexical Random Forest at a comparable false-positive rate. Both models will assess the URL string locally. The evaluation focuses on new domains, false alarms and performance on separately sourced data.
+[Run the baseline](#run-the-baseline) · [Evaluation protocol](docs/evaluation-protocol.md) · [Course roadmap](docs/course-roadmap.md) · [Thesis baseline results](baseline/docs/results-and-discussion.md)
 
-| | Project scope |
+## Project status
+
+| Component | Status |
 | --- | --- |
-| **Classical baseline** | Random Forest with handcrafted URL features |
-| **Neural model** | Character-level 1D CNN in PyTorch |
-| **Data** | Open, labelled phishing and legitimate URLs. Dataset selection is pending instructor approval. |
-| **Evaluation** | Domain-disjoint splits, phishing recall and F1, precision–recall performance, false-positive rate and inference cost |
+| Random Forest | Training and inference source available in [baseline/](baseline/). The saved model is generated locally. |
+| Detector demo | React frontend, FastAPI backend, Streamlit interface and Windows launcher available. |
+| Character-level CNN | Planned in PyTorch. Training and course results are pending. |
+| Course dataset | Selection pending instructor approval. PWD2021 is documented for reproducing the thesis baseline. |
 
-**Status:** The classical detector source is available in [baseline/](baseline/). CNN training and course experiment results are pending.
+The [thesis results](baseline/docs/results-and-discussion.md) document prior experiments and external benchmarks. The course comparison will report its own measurements after the evaluation protocol is fixed.
 
-[Read the evaluation protocol](docs/evaluation-protocol.md)
+## Run the baseline
 
-## Course milestones
+1. Clone this repository and open the `baseline/` folder.
+2. Follow [Setup on a new machine](baseline/README.md#setup-on-a-new-machine-windows-powershell) to install the locked Python dependencies.
+3. Follow [Prepare and train the current model](baseline/README.md#prepare-and-train-the-current-model) to obtain PWD2021 and train the Random Forest locally.
+4. Follow [Run the standalone interface](baseline/README.md#run-the-standalone-interface-in-vs-code) to install the frontend dependencies and open the local demo. On Windows, use `Start Detector.cmd` after setup.
 
-| Assessment | Due | Scope |
-| --- | --- | --- |
-| Assignment 1 | Week 2 | Data preparation and MLP-based intrusion detection |
-| Assignment 2 | Week 4 | CNN for phishing URLs and LSTM or GRU for log sequences, with classical baselines and error analysis |
-| Midterm | Week 5 | Research question, related-work matrix, data and baseline |
-| Assignment 3 | Week 7 | Autoencoder, Transformer and model explainability |
-| Assignment 4 | Week 9 | Robustness evaluation, deployment prototype, monitoring and model card |
-| Endterm | Week 10 | Main experiments with at least three seeds, one ablation, robustness or distribution-shift evaluation and draft report |
-| Final defense | Exam session | Reproducible demo, 6–10-page paper-style report, model card and 6–8-slide presentation in English |
+Dataset files and model weights are generated or downloaded during setup. The [data contract](baseline/docs/data-contract.md) gives sources, labels and provenance.
 
-Weeks follow the course syllabus. Submission dates are published in Moodle.
+## Research design
 
-## Classical baseline
+The same registered-domain split will be used for both models. The vocabulary and any fitted preprocessing use training data. Thresholds are selected on validation data. The comparison will measure phishing recall, precision, F1, precision–recall performance, false alarms and inference cost. The [evaluation protocol](docs/evaluation-protocol.md) covers the three-seed neural runs, ablation and independent evaluation.
 
-The [baseline/](baseline/) directory contains a snapshot of the thesis detector at commit `1614758` and its Windows demo launcher. It includes the Python training and inference pipeline, FastAPI, React and Streamlit interfaces, evaluation scripts, tests and project documentation.
+## Repository guide
 
-Start with the [baseline README](baseline/README.md). Run commands from the `baseline/` directory so the code resolves data and model paths there. The setup instructions describe how to obtain PWD2021 and train the Random Forest locally.
-
-Source: [Phishing Website Detector at commit 1614758](https://github.com/tnaluvv/phishing-website-detector/tree/1614758ad52a577f4fb2f2ccb7acb06194007258).
-
-## Project files
-
-| File | Purpose |
+| Path | Contents |
 | --- | --- |
-| [Evaluation protocol](docs/evaluation-protocol.md) | Research question, data split rules, baseline, ablation and reporting |
-| [Ignore rules](.gitignore) | Local Python environments, datasets, checkpoints and experiment output |
+| [baseline/](baseline/) | Classical detector, web interfaces, tests and scripts |
+| [baseline/docs/](baseline/docs/) | Data provenance, thesis experiments and error analysis |
+| [docs/evaluation-protocol.md](docs/evaluation-protocol.md) | Course research question and experimental design |
+| [docs/course-roadmap.md](docs/course-roadmap.md) | Assignments, milestones and final deliverables |
 
-## Reference
+## References
 
-Le, H., Pham, Q., Sahoo, D., and Hoi, S. C. H. (2018). [URLNet: Learning a URL Representation with Deep Learning for Malicious URL Detection](https://arxiv.org/abs/1802.03162).
+- The classical baseline is adapted from the [Phishing Website Detector thesis repository at commit `1614758`](https://github.com/tnaluvv/phishing-website-detector/tree/1614758ad52a577f4fb2f2ccb7acb06194007258). This copy includes the Windows demo launcher.
+- Le, H., Pham, Q., Sahoo, D., and Hoi, S. C. H. (2018). [URLNet: Learning a URL Representation with Deep Learning for Malicious URL Detection](https://arxiv.org/abs/1802.03162).
