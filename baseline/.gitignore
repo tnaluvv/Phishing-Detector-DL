@@ -1,0 +1,39 @@
+# Python environments and build outputs
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Datasets and trained artifacts are tracked through provenance documents
+data/raw/
+data/processed/
+artifacts/
+*.joblib
+*.pkl
+
+# Notebook and operating-system files
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+.superpowers/
+.uv-cache/
+
+# Standalone frontend dependencies and browser test output
+node_modules/
+playwright-report/
+test-results/

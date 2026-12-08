@@ -13,7 +13,7 @@ This course project will test whether a character-level CNN detects more phishin
 | **Data** | Open, labelled phishing and legitimate URLs. Dataset selection is pending instructor approval. |
 | **Evaluation** | Domain-disjoint splits, phishing recall and F1, precision–recall performance, false-positive rate and inference cost |
 
-**Status:** Initial project setup. Model training and course experiment results are pending.
+**Status:** The classical detector source is available in [baseline/](baseline/). CNN training and course experiment results are pending.
 
 [Read the evaluation protocol](docs/evaluation-protocol.md)
 
@@ -30,6 +30,14 @@ This course project will test whether a character-level CNN detects more phishin
 | Final defense | Exam session | Reproducible demo, 6–10-page paper-style report, model card and 6–8-slide presentation in English |
 
 Weeks follow the course syllabus. Submission dates are published in Moodle.
+
+## Classical baseline
+
+The [baseline/](baseline/) directory contains a snapshot of the thesis detector at commit `1614758` and its Windows demo launcher. It includes the Python training and inference pipeline, FastAPI, React and Streamlit interfaces, evaluation scripts, tests and project documentation.
+
+Start with the [baseline README](baseline/README.md). Run commands from the `baseline/` directory so the code resolves data and model paths there. The setup instructions describe how to obtain PWD2021 and train the Random Forest locally.
+
+Source: [Phishing Website Detector at commit 1614758](https://github.com/tnaluvv/phishing-website-detector/tree/1614758ad52a577f4fb2f2ccb7acb06194007258).
 
 ## Project files
 

@@ -1,0 +1,51 @@
+# Results and discussion
+
+## Model selection and held-out performance
+
+The initial PhiUSIIL experiment illustrates how the choice of dataset affects the interpretation of a URL-only detector. The selected Random Forest achieved a phishing F1 of 0.99459 on 45,509 held-out URLs. All 134,850 legitimate URLs in the source had an empty path. That collection could therefore say little about false alarms on legitimate links to course pages, account screens or other resources below a site's root. PWD2021 provided examples of both legitimate paths and legitimate queries. The two experiments used different test populations, so their F1 scores cannot quantify the effect of the preprocessing correction. [PhiUSIIL experiment](first-experiment.md) and [PWD2021 correction report](url-correction-2026-10-19.md).
+
+The PWD2021 comparison used 47,026 training URLs and 15,241 validation URLs, with no registered domain shared between partitions. All three learned models used the same twelve lexical features. Random Forest had the highest validation F1 for phishing (0.77340), followed by Gradient Boosting (0.76034) and Logistic Regression (0.65980). Gradient Boosting had higher precision than Random Forest (0.81509 versus 0.79650), but lower recall (0.71248 versus 0.75160). A majority classifier achieved 63.10% validation accuracy while detecting no phishing URLs. The prespecified F1 criterion selected Random Forest, which was evaluated without refitting. [Model selection protocol](experiments.md) and [validation comparison](url-correction-2026-10-19.md#model-selection-on-validation-data).
+
+On 15,486 held-out PWD2021 URLs, the forest detected 4,236 of 5,850 phishing URLs (72.41% recall) and flagged 1,300 of 9,636 legitimate URLs (13.49% false-alarm rate). Its precision was 0.76517, F1 was 0.74407 and accuracy was 81.18%. All test URLs met the application's training-coverage requirement. Non-root paths without a query had the lowest phishing F1 (0.6728) and accounted for 997 of the 1,300 false alarms. These paths also constituted the largest category in the test set. Domain separation limits memorization of individual sites, while related campaigns, shared templates and collection practices may extend across domains. [Held-out results and category counts](url-correction-2026-10-19.md#held-out-test-result).
+
+## What the Japanese pilot revealed
+
+The first external pilot assessed the frozen PWD2021 forest on one URL per previously unseen registered domain. JPCERT/CC confirmed the phishing URLs in January 2026. The legitimate controls came from two Japanese banking publications observed in November 2026. The detector issued 309 verdicts, detected 90 of 199 phishing URLs (45.23%) and flagged 11 of 110 legitimate URLs (10.00%). Recall was lower than on PWD2021, but the observation periods, source populations and sampling procedures also differed. The pilot's URL ranking favored domains with more reported addresses, and the banking controls covered a narrow range of legitimate uses. [External pilot protocol and results](external-evaluation.md).
+
+Of the 109 misses, 73 were paths without a query. Within this category, the forest missed 13 of 16 phishing paths containing account or authentication terms and 60 of 126 paths without them. None of the 66 legitimate paths contained such a term, and none of the 110 legitimate controls had a query. These gaps motivated an experiment with a binary path-token feature and a follow-up sample that included legitimate token-bearing and query URLs. The same feature offered no direct signal on root URLs, where the pilot missed 28 of 46 phishing cases. [Pilot error analysis](error-analysis.md#comparing-errors-with-correct-decisions).
+
+## Paired evaluation of the path-token candidate
+
+The research candidate added one feature indicating whether the decoded path contained a standalone term such as `login`, `auth` or `account`. On the same PWD2021 validation URLs, the refitted forest detected 100 additional phishing URLs in net terms, raised 51 fewer false alarms overall and improved F1 from 0.7734 to 0.7882. Within the 487 legitimate token-bearing paths without a query, however, false alarms rose from 47 to 85. These validation records had already informed model selection, and the January pilot had informed the feature choice. A separate cohort was needed to evaluate this trade-off. [Feature definition and paired validation results](error-analysis.md#paired-validation-results).
+
+The subsequent comparison froze both forests and evaluated identical addresses from 400 distinct domains, excluding PWD2021, reserved development domains and all January pilot candidates. The sample comprised 200 JPCERT/CC phishing confirmations from July 2026 and 200 legitimate US institutional addresses from the 2024 NCES IPEDS directory. The legitimate sample was enriched for matching path tokens and queries. Both forests issued verdicts on every URL. [Sampling protocol](error-analysis.md#follow-up-comparison-protocol).
+
+The candidate detected 91 of 200 phishing URLs (45.5%), compared with 85 of 200 (42.5%) for the original. Ten previous misses became detections and four previous detections became misses. False alarms rose from 20 to 22 of 200 legitimate controls, with five previous false alarms cleared and seven introduced. Among the 21 token-bearing URLs in each class, detections rose from 2 to 10 and false alarms from 2 to 6. The sample's balanced class mix and control enrichment limit what its F1 improvement (0.5574 to 0.5815) implies for routine traffic. The application retained the original forest given the small net detection gain and the repeated increase in false alarms on legitimate token-bearing paths. Both models missed more than half the July phishing sample. [Independent paired results and model decision](error-analysis.md#independent-follow-up-results).
+
+## Phishing at the root of an ordinary-looking domain
+
+The Japanese pilot missed 27 of 28 phishing roots containing neither a digit nor a hyphen. The same shape occurred in 37 legitimate roots. To check the scale of the problem, we applied the pilot definition to the original PWD2021 validation partition. A root URL has no query and its normalized path is empty. Digit and hyphen presence are measured over the entire normalized URL. All 15,241 validation URLs received a verdict, and the reproduced confusion matrix matched the frozen run. [Pilot subgroup definitions](error-analysis.md#comparing-errors-with-correct-decisions).
+
+| Baseline validation group | Missed / phishing | Miss rate | Flagged / legitimate | False-alarm rate |
+| --- | ---: | ---: | ---: | ---: |
+| Root without digits or hyphens | 270 / 437 | 61.78% | 117 / 1,219 | 9.60% |
+| Root with a digit or hyphen | 16 / 871 | 1.84% | 103 / 135 | 76.30% |
+| All validation URLs | 1,397 / 5,624 | 24.84% | 1,080 / 9,617 | 11.23% |
+
+The first group accounted for 270 of the 286 missed phishing roots and 19.3% of all missed phishing URLs. Those 270 misses were spread across 250 registered domains. Rate denominators count URLs, so a domain with multiple URLs can contribute more than once. Flagging every address in the first group would recover the 270 misses and introduce 1,102 additional false alarms among the legitimate URLs currently cleared. The high false-alarm rate in the second group also shows how often the baseline flags legitimate roots containing a digit or hyphen. These are conditional error rates in the sampled URLs. Other characteristics can differ between the groups.
+
+We tested whether the **order of characters** in the registered domain name could help distinguish URLs that looked similar under the twelve existing length and punctuation features. For example, two names can have the same length and digit count but different three-character sequences. The candidate added a single per-character spelling score learned from legitimate training domains. Each training domain was excluded from its own score calculation. The baseline and candidate used the same Random Forest settings, ordered training rows, validation population and coverage rule. [Feature and comparison protocol](experiments.md#registered-domain-name-experiment).
+
+The spelling model used 16,621 distinct legitimate training domains. Each domain contributed its name once, regardless of how many training URLs it supplied. Both forests issued verdicts on all 15,241 validation URLs. The validation split had already informed the original model choice and the decision to investigate this subgroup.
+
+| Paired validation measure | Original forest | With domain spelling score |
+| --- | ---: | ---: |
+| Phishing detected on roots without digits or hyphens | 167 / 437 (38.22%) | 263 / 437 (60.18%) |
+| False alarms on legitimate roots of that shape | 117 / 1,219 (9.60%) | 186 / 1,219 (15.26%) |
+| Phishing detected across all URL structures | 4,227 / 5,624 (75.16%) | 4,404 / 5,624 (78.31%) |
+| False alarms across all legitimate URLs | 1,080 / 9,617 (11.23%) | 1,007 / 9,617 (10.47%) |
+| Overall phishing F1 | 0.7734 | 0.7982 |
+
+Within the target group, 123 previous misses became detections and 27 previous detections became misses. This yielded 96 additional detections. The candidate also raised 127 new false alarms and cleared 58 existing ones, a net increase of 69. Errors moved in different directions elsewhere. On roots with a digit or hyphen, false alarms fell from 103 to 83 and missed phishing rose from 16 to 39. Among all non-root URLs, false alarms fell from 860 to 738 and missed phishing fell from 1,111 to 1,007. These shifts account for the improvement in overall F1 alongside the increase in false alarms in the target group.
+
+**Model decision.** Before fitting, advancement required more target-group detections, steady or fewer false alarms both in that group and overall, higher overall F1, and unchanged coverage. The target-group false-alarm count was the one condition the candidate failed. The study therefore ends at validation for this candidate. The application continues to use the original twelve-feature forest. The experiment provides evidence about a trade-off on domain-disjoint PWD2021 validation URLs. Its effect on a new external population has not been measured.

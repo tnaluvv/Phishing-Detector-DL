@@ -1,0 +1,29 @@
+:root {
+  color-scheme: dark;
+  --page: #080c10;
+  --surface: #11171d;
+  --ink: #edfae9;
+  --muted: #b1bac1;
+  --line: #38434b;
+  --accent: #ff593f;
+  --mint: #c2eac8;
+  --action-ink: #150d09;
+  --active-nav: #202830;
+  --focus: #a6d7ff;
+  --legit-bg: #121c19;
+  --legit-line: #496254;
+  --phishing: #ffac9b;
+  --phishing-bg: #231919;
+  --phishing-line: #875245;
+  --uncertain: #f3d28e;
+  --uncertain-bg: #211f19;
+  --uncertain-line: #75664b;
+  --plate: #d2e7d5;
+  --plate-ink: #183d2b;
+  --plate-line: #789884;
+  --font: Inter, "Segoe UI", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  font-family: var(--font);
+  background: var(--page);
+  color: var(--ink);
+}

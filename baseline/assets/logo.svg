@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 276 44" role="img" aria-label="Phishing Detector">
+<rect x="1" y="1" width="40" height="40" rx="12" fill="#123B39" stroke="#2F6B64"/>
+<path d="M21 10l10 4v7c0 7-10 12-10 12S11 28 11 21v-7z" fill="none" stroke="#5EEAD4" stroke-width="1.8"/>
+<path d="M17 21l3 3 6-7" fill="none" stroke="#5EEAD4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="53" y="28" fill="#EEF5F9" font-family="Segoe UI,Arial,sans-serif" font-size="23" font-weight="650" letter-spacing="-.5">Phishing Detector</text>
+</svg>
