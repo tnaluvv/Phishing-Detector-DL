@@ -1,0 +1,21 @@
+# Python and notebooks
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Local configuration
+.env
+.env.*
+!.env.example
+
+# Datasets and experiment output
+/data/raw/
+/data/processed/
+/artifacts/
+/runs/
+/checkpoints/
+*.pt
+*.pth
+*.joblib
