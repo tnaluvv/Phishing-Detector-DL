@@ -1,0 +1,4 @@
+Split,Days,Files,Total_Rows,Benign,Attack,Dataset_Percentage,Attack_Percentage
+Train,"Monday, Wednesday, Friday",5,1925866,1384271,541595,68.03,28.12
+Validation,Tuesday,1,445909,432074,13835,15.75,3.1
+Test,Thursday,2,458968,456752,2216,16.21,0.48

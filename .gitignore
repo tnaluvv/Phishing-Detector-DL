@@ -19,3 +19,8 @@ __pycache__/
 *.pt
 *.pth
 *.joblib
+
+# Keep the submitted Assignment 1 model artifacts in the public repository.
+!/DLC_Assignment_1/models/**/*.pt
+!/DLC_Assignment_1/models/**/*.pth
+!/DLC_Assignment_1/models/**/*.joblib

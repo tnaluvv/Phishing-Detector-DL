@@ -30,12 +30,17 @@ Dataset files and model weights are generated or downloaded during setup. The [d
 
 The same registered-domain split will be used for both models. The vocabulary and any fitted preprocessing use training data. Thresholds are selected on validation data. The comparison will measure phishing recall, precision, F1, precision–recall performance, false alarms and inference cost. The [evaluation protocol](docs/evaluation-protocol.md) covers the three-seed neural runs, ablation and independent evaluation.
 
+## Assignment 1: CIC-IDS2017 intrusion detection
+
+The completed Assignment 1 materials are in [DLC_Assignment_1/](DLC_Assignment_1/). This separate project contains six Jupyter notebooks, saved results, figures, model checkpoints, Python source exports, requirements, and work screenshots. The raw dataset and virtual environment are not included.
+
 ## Repository guide
 
 | Path | Contents |
 | --- | --- |
 | [baseline/](baseline/) | Classical detector, web interfaces, tests and scripts |
 | [baseline/docs/](baseline/docs/) | Data provenance, thesis experiments and error analysis |
+| [DLC_Assignment_1/](DLC_Assignment_1/) | CIC-IDS2017 intrusion-detection assignment and its artifacts |
 | [docs/evaluation-protocol.md](docs/evaluation-protocol.md) | Course research question and experimental design |
 | [docs/course-roadmap.md](docs/course-roadmap.md) | Assignments, milestones and final deliverables |
 

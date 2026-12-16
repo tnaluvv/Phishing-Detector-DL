@@ -1,0 +1,80 @@
+Feature,Data_Type,Decision,Reason
+Destination Port,int64,Exclude from model,Potential identifier or session leakage
+Flow Duration,int64,Candidate feature,Requires training-only audit
+Total Fwd Packets,int64,Candidate feature,Requires training-only audit
+Total Backward Packets,int64,Candidate feature,Requires training-only audit
+Total Length of Fwd Packets,int64,Candidate feature,Requires training-only audit
+Total Length of Bwd Packets,int64,Candidate feature,Requires training-only audit
+Fwd Packet Length Max,int64,Candidate feature,Requires training-only audit
+Fwd Packet Length Min,int64,Candidate feature,Requires training-only audit
+Fwd Packet Length Mean,float64,Candidate feature,Requires training-only audit
+Fwd Packet Length Std,float64,Candidate feature,Requires training-only audit
+Bwd Packet Length Max,int64,Candidate feature,Requires training-only audit
+Bwd Packet Length Min,int64,Candidate feature,Requires training-only audit
+Bwd Packet Length Mean,float64,Candidate feature,Requires training-only audit
+Bwd Packet Length Std,float64,Candidate feature,Requires training-only audit
+Flow Bytes/s,float64,Candidate feature,Requires training-only audit
+Flow Packets/s,float64,Candidate feature,Requires training-only audit
+Flow IAT Mean,float64,Candidate feature,Requires training-only audit
+Flow IAT Std,float64,Candidate feature,Requires training-only audit
+Flow IAT Max,int64,Candidate feature,Requires training-only audit
+Flow IAT Min,int64,Candidate feature,Requires training-only audit
+Fwd IAT Total,int64,Candidate feature,Requires training-only audit
+Fwd IAT Mean,float64,Candidate feature,Requires training-only audit
+Fwd IAT Std,float64,Candidate feature,Requires training-only audit
+Fwd IAT Max,int64,Candidate feature,Requires training-only audit
+Fwd IAT Min,int64,Candidate feature,Requires training-only audit
+Bwd IAT Total,int64,Candidate feature,Requires training-only audit
+Bwd IAT Mean,float64,Candidate feature,Requires training-only audit
+Bwd IAT Std,float64,Candidate feature,Requires training-only audit
+Bwd IAT Max,int64,Candidate feature,Requires training-only audit
+Bwd IAT Min,int64,Candidate feature,Requires training-only audit
+Fwd PSH Flags,int64,Candidate feature,Requires training-only audit
+Bwd PSH Flags,int64,Candidate feature,Requires training-only audit
+Fwd URG Flags,int64,Candidate feature,Requires training-only audit
+Bwd URG Flags,int64,Candidate feature,Requires training-only audit
+Fwd Header Length,int64,Candidate feature,Requires training-only audit
+Bwd Header Length,int64,Candidate feature,Requires training-only audit
+Fwd Packets/s,float64,Candidate feature,Requires training-only audit
+Bwd Packets/s,float64,Candidate feature,Requires training-only audit
+Min Packet Length,int64,Candidate feature,Requires training-only audit
+Max Packet Length,int64,Candidate feature,Requires training-only audit
+Packet Length Mean,float64,Candidate feature,Requires training-only audit
+Packet Length Std,float64,Candidate feature,Requires training-only audit
+Packet Length Variance,float64,Candidate feature,Requires training-only audit
+FIN Flag Count,int64,Candidate feature,Requires training-only audit
+SYN Flag Count,int64,Candidate feature,Requires training-only audit
+RST Flag Count,int64,Candidate feature,Requires training-only audit
+PSH Flag Count,int64,Candidate feature,Requires training-only audit
+ACK Flag Count,int64,Candidate feature,Requires training-only audit
+URG Flag Count,int64,Candidate feature,Requires training-only audit
+CWE Flag Count,int64,Candidate feature,Requires training-only audit
+ECE Flag Count,int64,Candidate feature,Requires training-only audit
+Down/Up Ratio,int64,Candidate feature,Requires training-only audit
+Average Packet Size,float64,Candidate feature,Requires training-only audit
+Avg Fwd Segment Size,float64,Candidate feature,Requires training-only audit
+Avg Bwd Segment Size,float64,Candidate feature,Requires training-only audit
+Fwd Header Length.1,int64,Candidate feature,Requires training-only audit
+Fwd Avg Bytes/Bulk,int64,Candidate feature,Requires training-only audit
+Fwd Avg Packets/Bulk,int64,Candidate feature,Requires training-only audit
+Fwd Avg Bulk Rate,int64,Candidate feature,Requires training-only audit
+Bwd Avg Bytes/Bulk,int64,Candidate feature,Requires training-only audit
+Bwd Avg Packets/Bulk,int64,Candidate feature,Requires training-only audit
+Bwd Avg Bulk Rate,int64,Candidate feature,Requires training-only audit
+Subflow Fwd Packets,int64,Candidate feature,Requires training-only audit
+Subflow Fwd Bytes,int64,Candidate feature,Requires training-only audit
+Subflow Bwd Packets,int64,Candidate feature,Requires training-only audit
+Subflow Bwd Bytes,int64,Candidate feature,Requires training-only audit
+Init_Win_bytes_forward,int64,Candidate feature,Requires training-only audit
+Init_Win_bytes_backward,int64,Candidate feature,Requires training-only audit
+act_data_pkt_fwd,int64,Candidate feature,Requires training-only audit
+min_seg_size_forward,int64,Candidate feature,Requires training-only audit
+Active Mean,float64,Candidate feature,Requires training-only audit
+Active Std,float64,Candidate feature,Requires training-only audit
+Active Max,int64,Candidate feature,Requires training-only audit
+Active Min,int64,Candidate feature,Requires training-only audit
+Idle Mean,float64,Candidate feature,Requires training-only audit
+Idle Std,float64,Candidate feature,Requires training-only audit
+Idle Max,int64,Candidate feature,Requires training-only audit
+Idle Min,int64,Candidate feature,Requires training-only audit
+Label,str,Target only,Ground truth label

@@ -1,0 +1,4 @@
+Split,Total_Rows,Benign,Attack,Attack_Percentage
+Train,1925866,1384271,541595,28.1222
+Validation,410900,397065,13835,3.367
+Test,393281,391065,2216,0.5635

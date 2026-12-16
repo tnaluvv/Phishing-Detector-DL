@@ -1,0 +1,13 @@
+Model,Attack_Type,Total,Detected,Missed,Detection_Rate
+Logistic Regression,Infiltration,36,2,34,0.05555555555555555
+Logistic Regression,Web Attack - Brute Force,1507,1,1506,0.0006635700066357001
+Logistic Regression,Web Attack - Sql Injection,21,1,20,0.047619047619047616
+Logistic Regression,Web Attack - XSS,652,1,651,0.0015337423312883436
+Random Forest,Infiltration,36,27,9,0.75
+Random Forest,Web Attack - Brute Force,1507,1331,176,0.8832116788321168
+Random Forest,Web Attack - Sql Injection,21,17,4,0.8095238095238095
+Random Forest,Web Attack - XSS,652,630,22,0.9662576687116564
+MLP,Infiltration,36,4,32,0.1111111111111111
+MLP,Web Attack - Brute Force,1507,1356,151,0.8998009289980093
+MLP,Web Attack - Sql Injection,21,19,2,0.9047619047619048
+MLP,Web Attack - XSS,652,636,16,0.9754601226993865

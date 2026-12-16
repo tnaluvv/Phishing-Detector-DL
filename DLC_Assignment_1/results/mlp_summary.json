@@ -1,0 +1,24 @@
+{
+    "model": "MLP",
+    "framework": "PyTorch",
+    "input_features": 67,
+    "hidden_layers": [
+        256,
+        128,
+        64
+    ],
+    "dropout": 0.3,
+    "optimizer": "AdamW",
+    "loss_function": "BCEWithLogitsLoss",
+    "device": "cuda",
+    "completed_epochs": 16,
+    "best_epoch": 11,
+    "training_time_seconds": 839.7491736000011,
+    "validation_samples": 401437,
+    "default_threshold": 0.5,
+    "optimized_threshold": 0.00025100435595959425,
+    "validation_roc_auc": 0.780727016697874,
+    "validation_average_precision": 0.07202466343006496,
+    "default_f1": 0.0034564108191145007,
+    "optimized_f1": 0.19156636472680647
+}

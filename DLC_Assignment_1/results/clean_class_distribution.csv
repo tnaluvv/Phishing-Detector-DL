@@ -1,0 +1,18 @@
+Split,Attack_Type,Count
+Train,DDoS,128027
+Train,BENIGN,1384271
+Train,PortScan,158930
+Train,Bot,1966
+Train,DoS slowloris,5796
+Train,DoS Hulk,231073
+Train,DoS Slowhttptest,5499
+Train,DoS GoldenEye,10293
+Train,Heartbleed,11
+Validation,BENIGN,397065
+Validation,FTP-Patator,7938
+Validation,SSH-Patator,5897
+Test,BENIGN,391065
+Test,Infiltration,36
+Test,Web Attack - Brute Force,1507
+Test,Web Attack - XSS,652
+Test,Web Attack - Sql Injection,21

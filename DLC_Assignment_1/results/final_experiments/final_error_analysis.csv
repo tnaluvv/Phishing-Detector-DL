@@ -1,0 +1,4 @@
+Model,Sample_Index,Error_Type,Actual_Label,Predicted_Label,Attack_Type,Probability,Threshold
+Random Forest,55275,False Negative,1,0,Infiltration,2.0858664043936943e-05,4.024144869215292e-05
+Random Forest,62786,False Negative,1,0,Infiltration,0.0,4.024144869215292e-05
+Random Forest,26,False Positive,0,1,BENIGN,0.004208317405683616,4.024144869215292e-05
