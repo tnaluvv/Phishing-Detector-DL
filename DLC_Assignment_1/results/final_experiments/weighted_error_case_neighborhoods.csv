@@ -1,0 +1,4 @@
+Case,Sample_Index,Nearest_Training_Benign_Distance,Nearest_Training_Attack_Distance,Reference_Sample_Per_Class,Distance_Method
+RF_false_negative_unseen_Infiltration,55275,0.00035290076630190015,0.007877390831708908,25000,Euclidean distance on standardized 67-feature vectors; random reference sample seed 20261216
+RF_false_positive_benign,26,0.046842001378536224,6.260326385498047,25000,Euclidean distance on standardized 67-feature vectors; random reference sample seed 20261216
+MLP_false_negative_RF_detects,258041,0.5832699537277222,1.467451810836792,25000,Euclidean distance on standardized 67-feature vectors; random reference sample seed 20261216

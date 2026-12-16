@@ -1,7 +1,4 @@
-# Exported from 06_final_experiments.ipynb.
-# The Jupyter notebook is the authoritative interactive version.
-
-# %% Cell 1
+# %% Cell 0
 import os
 import gc
 import time
@@ -65,7 +62,7 @@ if torch.cuda.is_available():
 
 print("SUCCESS: Environment ready")
 
-# %% Cell 2
+# %% Cell 1
 # Load the existing training and validation partitions.
 X_train = np.load(
     DATA_DIR / "X_train.npy", mmap_mode="r"
@@ -97,7 +94,7 @@ for name, X, y in [
 
 print("SUCCESS: Datasets loaded")
 
-# %% Cell 3
+# %% Cell 2
 def select_threshold(y_true, probabilities):
     # Select the threshold using validation F1 only.
     precision, recall, thresholds = precision_recall_curve(
@@ -157,7 +154,7 @@ def calculate_metrics(y_true, probabilities, threshold):
 
 print("SUCCESS: Evaluation functions ready")
 
-# %% Cell 4
+# %% Cell 3
 lr_records = []
 
 best_lr = None
@@ -222,7 +219,7 @@ display(
 
 print("SUCCESS: Logistic Regression tuning completed")
 
-# %% Cell 5
+# %% Cell 4
 rf_records = []
 best_rf = None
 best_rf_ap = -1
@@ -300,7 +297,7 @@ display(
 
 print("SUCCESS: Random Forest tuning completed")
 
-# %% Cell 6
+# %% Cell 5
 lr_best = lr_tuning_df.loc[
     lr_tuning_df["PR_AUC_AP"].idxmax()
 ]
@@ -335,7 +332,7 @@ display(classical_best_df[[
 
 print("SUCCESS: Best classical models saved")
 
-# %% Cell 7
+# %% Cell 6
 metrics = [
     "PR_AUC_AP",
     "Precision",
@@ -372,7 +369,7 @@ plt.show()
 
 print("SUCCESS: Comparison figure saved")
 
-# %% Cell 8
+# %% Cell 7
 import torch.nn as nn
 
 from torch.utils.data import TensorDataset, DataLoader
@@ -426,7 +423,7 @@ class FinalMLP(nn.Module):
 
 print("SUCCESS: MLP datasets and architecture ready")
 
-# %% Cell 9
+# %% Cell 8
 def train_final_mlp(lr, weight_decay, seed):
 
     random.seed(seed)
@@ -572,7 +569,7 @@ def train_final_mlp(lr, weight_decay, seed):
 
 print("SUCCESS: Training function ready")
 
-# %% Cell 10
+# %% Cell 9
 best_config = mlp_tuning_df.loc[
     mlp_tuning_df["PR_AUC_AP"].idxmax()
 ]
@@ -626,7 +623,7 @@ seed_summary.to_csv(
 
 print("SUCCESS: Multi-seed experiment completed")
 
-# %% Cell 11
+# %% Cell 10
 mlp_configs = [
     (0.001, 0.0001),
     (0.0005, 0.0001),
@@ -674,7 +671,7 @@ display(
 
 print("SUCCESS: MLP tuning completed")
 
-# %% Cell 12
+# %% Cell 11
 best_config = mlp_tuning_df.loc[
     mlp_tuning_df["PR_AUC_AP"].idxmax()
 ]
@@ -732,7 +729,7 @@ seed_summary.to_csv(
 
 print("SUCCESS: Multi-seed experiment completed")
 
-# %% Cell 13
+# %% Cell 12
 from pathlib import Path
 import pandas as pd
 import numpy as np
@@ -802,7 +799,7 @@ print("Models found:", len(final_validation))
 print("Best model:", final_validation.iloc[0]["Model"])
 print("SUCCESS: Final validation comparison saved")
 
-# %% Cell 14
+# %% Cell 13
 plot_metrics = [
     c for c in metrics
     if c in final_validation.columns
@@ -850,7 +847,7 @@ plt.show()
 
 print("SUCCESS: Final comparison figure saved")
 
-# %% Cell 15
+# %% Cell 14
 seed_results = pd.read_csv(
     RESULTS_DIR / "mlp_multi_seed.csv"
 )
@@ -907,7 +904,7 @@ plt.show()
 
 print("SUCCESS: Stability analysis completed")
 
-# %% Cell 16
+# %% Cell 15
 from pathlib import Path
 
 root = Path.cwd()
@@ -933,17 +930,109 @@ for folder in ["models", "results", "figures"]:
 
 print("\nSUCCESS: Artifact inspection completed")
 
-# %% Cell 17
-import torchimport pandas as pdfrom pathlib import Pathroot = Path.cwd()if root.name == "notebooks":    root = root.parentprint("FINAL VALIDATION RESULTS")matches = list(    (root / "results").rglob(        "final_validation_comparison.csv"    ))if matches:    print("File found:", matches[0])    display(pd.read_csv(matches[0]))else:    print("Comparison file not found")print("\nMLP CHECKPOINT")checkpoint = torch.load(    root / "models/final_experiments/mlp_tuned.pt",    map_location="cpu",    weights_only=True)print("Checkpoint type:", type(checkpoint))if isinstance(checkpoint, dict):    print("Checkpoint keys:")    print(list(checkpoint.keys()))print("\nAVAILABLE RESULT FILES")for path in sorted((root / "results").rglob("*.csv")):    print(path.relative_to(root))print("\nCURRENT DIRECTORIES")print("RESULTS_DIR:", globals().get("RESULTS_DIR"))print("FIGURES_DIR:", globals().get("FIGURES_DIR"))print("\nSUCCESS: Final inspection completed")
+# %% Cell 16
+import torch
+import pandas as pd
+from pathlib import Path
 
-# %% Cell 18
+root = Path.cwd()
+if root.name == "notebooks":
+    root = root.parent
+
+print("FINAL VALIDATION RESULTS")
+matches = list((root / "results").rglob("final_validation_comparison.csv"))
+if matches:
+    print("File found:", matches[0])
+    display(pd.read_csv(matches[0]))
+else:
+    print("Comparison file not found")
+
+print("\nMLP CHECKPOINT")
+checkpoint = torch.load(
+    root / "models/final_experiments/mlp_tuned.pt",
+    map_location="cpu",
+    weights_only=True,
+)
+print("Checkpoint type:", type(checkpoint))
+if isinstance(checkpoint, dict):
+    print("Checkpoint keys:", list(checkpoint.keys()))
+
+# %% Cell 17
 RESULTS_DIR = root / "results/final_experiments"FIGURES_DIR = root / "figures/final_experiments"MODELS_DIR = root / "models/final_experiments"final_validation = pd.read_csv(    RESULTS_DIR / "final_validation_comparison.csv")print("FINAL MODEL THRESHOLDS")display(final_validation[    ["Model", "Threshold", "PR_AUC_AP", "F1"]])print("\nCHECKPOINT KEYS")print(list(checkpoint.keys()))print("\nSUCCESS: Ready for final evaluation")
 
+# %% Cell 18
+import time
+
+X_test = np.load(DATA_DIR / "X_test.npy", mmap_mode="r")
+y_test = np.load(DATA_DIR / "y_test.npy").ravel()
+thresholds = final_validation.set_index("Model")["Threshold"].to_dict()
+test_records = []
+
+for name, filename in [
+    ("Logistic Regression", "logistic_regression_tuned.joblib"),
+    ("Random Forest", "random_forest_tuned.joblib"),
+]:
+    model = joblib.load(MODELS_DIR / filename)
+    start = time.perf_counter()
+    probabilities = model.predict_proba(X_test)[:, 1]
+    elapsed = time.perf_counter() - start
+    metrics = calculate_metrics(y_test, probabilities, thresholds[name])
+    metrics["Model"] = name
+    metrics["Inference_Time"] = elapsed
+    test_records.append(metrics)
+
+model = FinalMLP().to(device)
+model.load_state_dict(torch.load(MODELS_DIR / "mlp_tuned.pt", map_location=device, weights_only=True))
+model.eval()
+outputs = []
+start = time.perf_counter()
+with torch.inference_mode():
+    for i in range(0, len(X_test), 4096):
+        batch = torch.tensor(X_test[i:i + 4096], dtype=torch.float32, device=device)
+        outputs.append(torch.sigmoid(model(batch)).cpu().numpy())
+mlp_probabilities = np.concatenate(outputs).ravel()
+elapsed = time.perf_counter() - start
+metrics = calculate_metrics(y_test, mlp_probabilities, thresholds["MLP"])
+metrics["Model"] = "MLP"
+metrics["Inference_Time"] = elapsed
+test_records.append(metrics)
+
+final_test = pd.DataFrame(test_records)
+final_test.to_csv(RESULTS_DIR / "historical_unweighted_tuned_test_metrics.csv", index=False)
+display(final_test[["Model", "PR_AUC_AP", "ROC_AUC", "Precision", "Recall", "F1", "Macro_F1", "FPR", "FN", "FP"]])
+print("SUCCESS: Historical unweighted test evaluation completed")
+
 # %% Cell 19
-import timeX_test = np.load(    DATA_DIR / "X_test.npy",    mmap_mode="r")y_test = np.load(    DATA_DIR / "y_test.npy").ravel()thresholds = final_validation.set_index(    "Model")["Threshold"].to_dict()test_records = []# Classical modelsfor name, filename in [    ("Logistic Regression", "logistic_regression_tuned.joblib"),    ("Random Forest", "random_forest_tuned.joblib")]:    model = joblib.load(MODELS_DIR / filename)    start = time.perf_counter()    probabilities = model.predict_proba(X_test)[:, 1]    elapsed = time.perf_counter() - start    metrics = calculate_metrics(        y_test,        probabilities,        thresholds[name]    )    metrics["Model"] = name    metrics["Inference_Time"] = elapsed    test_records.append(metrics)    print("Completed:", name)# Deep Learning modelmodel = FinalMLP().to(device)model.load_state_dict(    torch.load(        MODELS_DIR / "mlp_tuned.pt",        map_location=device,        weights_only=True    ))model.eval()outputs = []start = time.perf_counter()with torch.inference_mode():    for i in range(0, len(X_test), 4096):        batch = torch.tensor(            X_test[i:i + 4096],            dtype=torch.float32,            device=device        )        probabilities = torch.sigmoid(model(batch))        outputs.append(probabilities.cpu().numpy())mlp_probabilities = np.concatenate(outputs).ravel()elapsed = time.perf_counter() - startmetrics = calculate_metrics(    y_test,    mlp_probabilities,    thresholds["MLP"])metrics["Model"] = "MLP"metrics["Inference_Time"] = elapsedtest_records.append(metrics)# Save final resultsfinal_test = pd.DataFrame(test_records)final_test.to_csv(    RESULTS_DIR / "final_tuned_test_metrics.csv",    index=False)display(final_test[[    "Model",    "PR_AUC_AP",    "ROC_AUC",    "Precision",    "Recall",    "F1",    "Macro_F1",    "FPR",    "FN",    "FP"]])print("SUCCESS: Final test evaluation completed")
+# Final Error Analysis
+rf = joblib.load(MODELS_DIR / "random_forest_tuned.joblib")
+rf_probs = rf.predict_proba(X_test)[:, 1]
+rf_threshold = thresholds["Random Forest"]
+rf_preds = (rf_probs >= rf_threshold).astype(int)
+false_negatives = np.where((y_test == 1) & (rf_preds == 0))[0]
+false_positives = np.where((y_test == 0) & (rf_preds == 1))[0]
+attack_types = np.load(DATA_DIR / "attack_types_test.npy", allow_pickle=True).ravel()
+records = []
+for error_type, indices, count in [
+    ("False Negative", false_negatives, 2),
+    ("False Positive", false_positives, 1),
+]:
+    for idx in indices[:count]:
+        records.append({
+            "Model": "Random Forest",
+            "Sample_Index": int(idx),
+            "Error_Type": error_type,
+            "Actual_Label": int(y_test[idx]),
+            "Predicted_Label": int(rf_preds[idx]),
+            "Attack_Type": str(attack_types[idx]),
+            "Probability": float(rf_probs[idx]),
+            "Threshold": float(rf_threshold),
+        })
+error_df = pd.DataFrame(records)
+error_df.to_csv(RESULTS_DIR / "final_error_analysis.csv", index=False)
+display(error_df)
+print("Total false negatives:", len(false_negatives))
+print("Total false positives:", len(false_positives))
+print("SUCCESS: Historical error analysis completed")
 
 # %% Cell 20
-# Final Error Analysisrf = joblib.load(    MODELS_DIR / "random_forest_tuned.joblib")rf_probs = rf.predict_proba(X_test)[:, 1]rf_threshold = thresholds["Random Forest"]rf_preds = (rf_probs >= rf_threshold).astype(int)false_negatives = np.where(    (y_test == 1) & (rf_preds == 0))[0]false_positives = np.where(    (y_test == 0) & (rf_preds == 1))[0]attack_types = np.load(    DATA_DIR / "attack_types_test.npy",    allow_pickle=True).ravel()records = []for error_type, indices, count in [    ("False Negative", false_negatives, 2),    ("False Positive", false_positives, 1)]:    for idx in indices[:count]:        records.append({            "Model": "Random Forest",            "Sample_Index": int(idx),            "Error_Type": error_type,            "Actual_Label": int(y_test[idx]),            "Predicted_Label": int(rf_preds[idx]),            "Attack_Type": str(attack_types[idx]),            "Probability": float(rf_probs[idx]),            "Threshold": float(rf_threshold)        })error_df = pd.DataFrame(records)error_df.to_csv(    RESULTS_DIR / "final_error_analysis.csv",    index=False)display(error_df)print("Total false negatives:", len(false_negatives))print("Total false positives:", len(false_positives))print("SUCCESS: Error analysis completed")
-
-# %% Cell 21
 

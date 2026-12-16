@@ -1,0 +1,4 @@
+Case,Sample_Index,Actual_Label,Attack_Type,RF_Probability,RF_Threshold,RF_Prediction,Weighted_MLP_Seed_42_Probability,MLP_Threshold_Seed_42,Weighted_MLP_Prediction
+RF_false_negative_unseen_Infiltration,55275,1,Infiltration,2.0858664043936943e-05,4.024144869215292e-05,0,0.3409869074821472,0.8790496587753296,0
+RF_false_positive_benign,26,0,BENIGN,0.004208317405683616,4.024144869215292e-05,1,0.018884293735027313,0.8790496587753296,0
+MLP_false_negative_RF_detects,258041,1,Web Attack - Brute Force,0.060915175721308376,4.024144869215292e-05,1,0.01959885284304619,0.8790496587753296,0

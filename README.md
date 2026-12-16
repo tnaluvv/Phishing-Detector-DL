@@ -32,7 +32,7 @@ The same registered-domain split will be used for both models. The vocabulary an
 
 ## Assignment 1: CIC-IDS2017 intrusion detection
 
-The completed Assignment 1 materials are in [DLC_Assignment_1/](DLC_Assignment_1/). This separate project contains six Jupyter notebooks, saved results, figures, model checkpoints, Python source exports, requirements, and work screenshots. The raw dataset and virtual environment are not included.
+The completed Assignment 1 materials are in [DLC_Assignment_1/](DLC_Assignment_1/). This separate project contains the six original notebooks plus two follow-up notebooks, saved results, figures, model checkpoints, Python source exports, requirements, work screenshots, and a report addendum. The raw dataset and virtual environment are not included.
 
 ## Repository guide
 
