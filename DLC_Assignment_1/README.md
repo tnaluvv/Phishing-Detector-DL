@@ -13,7 +13,9 @@ This project compares Logistic Regression, Random Forest, and a PyTorch multilay
 - `requirements.txt` — Python dependencies.
 - [`REPORT_ADDENDUM.md`](REPORT_ADDENDUM.md) — updated weighted-MLP results, error analysis, compute cost, and limitations.
 - [`REPORT_ADDENDUM.pdf`](REPORT_ADDENDUM.pdf) — printable copy of the addendum for submission with the original report.
+- Regenerate the printable addendum after editing its Markdown source with `python src/render_addendum_pdf.py` (Windows with Microsoft Edge).
 - [`AI_USE_DISCLOSURE.md`](AI_USE_DISCLOSURE.md) — disclosure of assistance used in this follow-up.
+- [`AUDIT_REPAIR_NOTES.md`](AUDIT_REPAIR_NOTES.md) — fixes made and what was verified.
 
 Raw CIC-IDS2017 CSVs, processed arrays, and `.venv` are excluded. To reproduce the experiments, obtain the permitted offline dataset and run notebooks `01`–`06` to create `data/processed/final_clean/`, then run notebooks `07` and `08`. The notebooks expect the folder to be named `DLC_Assignment_1` under the user's home directory; the new scripts also locate this default path when processed arrays are not inside the cloned folder.
 
@@ -49,10 +51,10 @@ Training and inference timings were measured on the same Windows 11 laptop with 
 |---|---:|---:|---:|---:|
 | Logistic Regression | 29.88 | 1.483 | — | — |
 | Random Forest | 148.85 | 9.958 | — | — |
-| Weighted MLP, 3-seed mean | 25.08 ± 0.70 | 1.601 | 0.707 ± 0.174 | 59,521 |
+| Weighted MLP, 3-seed mean ± SD | 19.24 ± 4.45 | 0.917 ± 0.030 | 0.538 ± 0.034 | 59,521 |
 
-See `results/final_experiments/final_test_metrics.csv`, `weighted_mlp_run_metadata.json`, and `weighted_mlp_cpu_inference_profile.csv` for the source values and run details.
+See `results/final_experiments/final_test_metrics.csv`, `weighted_mlp_run_metadata.json`, `weighted_mlp_cpu_inference_profile.csv`, and `weighted_mlp_test_by_seed.csv` for the source values and run details. Timing is a single experiment run per seed (mean ± sample SD across three seeds); CPU inference is the mean of three timed runs, and GPU inference is the mean across the three test-seed evaluations.
 
 ## Error analysis and history
 
-Three concrete cases, model scores, standardized feature evidence, and approximate nearest-class distances are documented in `results/final_experiments/weighted_error_analysis.md` and the accompanying CSVs. Earlier unweighted evaluations are retained with `historical_` filenames and explained in `results/README.md`.
+Three concrete cases, model scores, standardized feature evidence, and approximate nearest-class distances are documented in `results/final_experiments/weighted_error_analysis.md` and the accompanying CSVs. Per-epoch training loss and validation AP are retained separately for each seed/configuration as `weighted_mlp_epochs_seed_*_lr_*_wd_*.csv`; the selected seed-42 configuration reaches validation AP 0.13749 at epoch 1. Earlier unweighted evaluations are retained with `historical_` filenames and explained in `results/README.md`.

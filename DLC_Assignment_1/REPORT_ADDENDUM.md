@@ -24,7 +24,9 @@ Measurements were made on the same Windows 11 laptop with an NVIDIA GeForce RTX 
 |---|---:|---:|---:|---:|
 | Logistic Regression | 29.88 | 1.483 | — | — |
 | Random Forest | 148.85 | 9.958 | — | — |
-| Weighted MLP, 3-seed mean | 25.08 ± 0.70 | 1.601 | 0.707 ± 0.174 | 59,521 |
+| Weighted MLP, 3-seed mean ± sample SD | 19.24 ± 4.45 | 0.917 ± 0.030 | 0.538 ± 0.034 | 59,521 |
+
+Training time is one measured run per seed; CPU inference is the mean and sample SD of three CPU benchmark runs; GPU inference is the mean and sample SD across the three seed-specific test evaluations. Source values are in `weighted_mlp_multi_seed.csv`, `weighted_mlp_cpu_inference_profile.csv`, and `weighted_mlp_test_by_seed.csv`.
 
 ## Concrete error cases
 
@@ -40,6 +42,10 @@ The Thursday test data had been inspected during earlier development. It cannot 
 
 Codex assisted with rubric review, extracting 107 screenshots from the supplied work-log, repository organization and documentation, the weighted-MLP retraining script and run, the error-analysis tooling and figures, and the GitHub upload. The six original notebooks and earlier experiments existed before this follow-up. The original authors should verify this statement and disclose any other AI use or their personal contributions under the course policy.
 
+## Conclusion
+
+On this day-based CIC-IDS2017 split, Random Forest achieved the strongest attack ranking (test AP 0.60401) and detected 2,187 of 2,216 test attacks at its validation-selected threshold, but it also produced 92,219 false positives. The class-weighted MLP satisfied the imbalance-aware training objective and ran quickly, yet its validation-selected thresholds transferred poorly to Thursday: mean test recall was 0.00436, with only 4, 20, and 5 attacks detected across the three seeds. These results show why class weighting, accuracy, or a high validation score alone cannot establish operational usefulness under capture and prevalence shift. The models should be evaluated on a fresh, untouched capture and a threshold selected against an explicit false-alarm budget before any deployment claim.
+
 ## Reproducibility artifacts
 
-Current values are in `results/final_test_metrics.csv` and `results/final_experiments/weighted_mlp_test_by_seed.csv`. Run configuration is in `weighted_mlp_run_metadata.json`. Error cases and feature evidence are in `weighted_error_cases.csv`, `weighted_error_case_features.csv`, and `weighted_error_case_neighborhoods.csv`. The current comparison figures are `figures/final_model_comparison.png`, `figures/final_roc_pr_curves.png`, and `figures/final_confusion_matrices.png`.
+Results, run configuration, the complete per-seed/per-configuration epoch histories, and error-case evidence are saved under `results/final_experiments/`. Updated comparison figures are saved under `figures/`.
