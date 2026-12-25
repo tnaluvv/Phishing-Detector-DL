@@ -1,0 +1,7 @@
+*.py text eol=lf
+*.ipynb text eol=lf
+*.csv text eol=lf
+*.pt binary
+*.joblib binary
+*.png binary
+models/*.json -text whitespace=cr-at-eol

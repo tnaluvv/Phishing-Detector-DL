@@ -1,0 +1,14 @@
+/data/
+/.venv/
+/.uv-cache/
+/case_pack/
+/dist/
+# The root ignores model extensions. Only the frozen Assignment 2 bundle belongs here.
+/models/*
+!/models/cnn.pt
+!/models/gru.pt
+!/models/count_lr.joblib
+!/models/tfidf_lr.joblib
+!/models/url_thresholds.json
+!/models/hdfs_thresholds.json
+!/models/url_evaluation.json

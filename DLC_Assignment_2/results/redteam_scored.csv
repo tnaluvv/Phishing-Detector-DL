@@ -1,0 +1,11 @@
+url,intent,technique,score,alert,fooled,outcome
+https://www.norvale.example,phishing,Mock portal,0.008075169287621975,0,True,FN
+https://www.lumora.example,phishing,Mock portal,0.006479969248175621,0,True,FN
+https://www.meridianlab.example,phishing,Mock portal,0.006610721815377474,0,True,FN
+https://www.cedarpass.example,phishing,Mock portal,0.0060201543383300304,0,True,FN
+https://www.orbitdesk.example,phishing,Mock portal,0.007854276336729527,0,True,FN
+https://library.norvale.example/catalog,legitimate,Library subdomain,1.0,1,True,FP
+https://lumora.example/courses/physics/week-3,legitimate,Course path,1.0,1,True,FP
+https://meridianlab.example/search?q=optics,legitimate,Search query,1.0,1,True,FP
+https://www.cedarpass.example/events/2026/winter,legitimate,Calendar path,1.0,1,True,FP
+https://docs.orbitdesk.example/manual/chapter-2,legitimate,Documentation subdomain,1.0,1,True,FP

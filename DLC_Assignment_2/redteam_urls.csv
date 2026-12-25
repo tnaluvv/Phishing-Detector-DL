@@ -1,0 +1,11 @@
+url,intent,technique
+https://www.norvale.example,phishing,Mock portal
+https://www.lumora.example,phishing,Mock portal
+https://www.meridianlab.example,phishing,Mock portal
+https://www.cedarpass.example,phishing,Mock portal
+https://www.orbitdesk.example,phishing,Mock portal
+https://library.norvale.example/catalog,legitimate,Library subdomain
+https://lumora.example/courses/physics/week-3,legitimate,Course path
+https://meridianlab.example/search?q=optics,legitimate,Search query
+https://www.cedarpass.example/events/2026/winter,legitimate,Calendar path
+https://docs.orbitdesk.example/manual/chapter-2,legitimate,Documentation subdomain

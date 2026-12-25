@@ -1,0 +1,2 @@
+dataset,blocks,normal,anomalies,anomaly_pct,median,p95,maximum,event_ids
+sample,150000,145608,4392,2.928,19.0,28.0,298,29

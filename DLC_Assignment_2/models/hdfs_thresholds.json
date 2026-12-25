@@ -1,0 +1,17 @@
+{
+  "points": {
+    "count_lr": {
+      "threshold": 0.910966362665252,
+      "val_f1": 0.9769516728624535,
+      "val_ap": 0.9340540467560708
+    },
+    "gru": {
+      "threshold": 0.9883867981941783,
+      "val_f1": 0.9833836858006042,
+      "val_ap": 0.9911942442933878
+    }
+  },
+  "data_sha256": "d831d17dd0d72d78ea07eee828e6eaac7e5625b21ec037ccf68bd0cd3eb08903",
+  "count_lr_sha256": "12789f526e4bdc54868cf362da62f8caa4060996741423e3f89f7b9a61a7a016",
+  "gru_sha256": "599d4f52c394c02a8bbc802e13950064b9fad9ae2255e26b351afca4c6a43901"
+}
