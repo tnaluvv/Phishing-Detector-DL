@@ -26,6 +26,18 @@ class FrozenRunTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 require_hash(p, expected)
 
+    def test_published_modules_match_legacy_checkpoint(self):
+        for name in ("url_cnn.py", "hdfs_gru.py"):
+            p = self.folder / name
+            p.write_bytes(b"call()\n\r\n")
+            expected = fingerprint(p)
+            for newline in (b"\n", b"\r\n"):
+                p.write_bytes(b"call()" + newline)
+                require_hash(p, expected)
+            p.write_bytes(b"other()\n")
+            with self.assertRaises(ValueError):
+                require_hash(p, expected)
+
     def test_binary_hash_is_strict(self):
         p = self.folder / "cnn.pt"
         p.write_bytes(b"a\r\nb")

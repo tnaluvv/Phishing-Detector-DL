@@ -16,6 +16,9 @@ def fingerprint(path):
         # The two original modules ended with an extra CRLF after the final LF.
         if data.endswith(b"\n\n"):
             data = data[:-1] + b"\r\n"
+        elif data.endswith(b"\n"):
+            # Git cleanup removed the final empty line in the published modules.
+            data += b"\r\n"
     return hashlib.sha256(data).hexdigest()
 
 
